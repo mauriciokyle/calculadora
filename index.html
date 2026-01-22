@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Pesos de Tela</title>
+    <style>
+        /* Estilos Generales */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e3f2fd; /* Azul muy claro de fondo */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Contenedor Principal (La Calculadora) */
+        .calculator-card {
+            background-color: #1565c0; /* Azul fuerte corporativo */
+            width: 100%;
+            max-width: 400px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border: 4px solid #0d47a1;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-top: 0;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #64b5f6;
+            padding-bottom: 10px;
+        }
+
+        /* Secciones de cálculo */
+        .calc-section {
+            background-color: #bbdefb; /* Azul intermedio para separar zonas */
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #90caf9;
+        }
+
+        h2 {
+            font-size: 1rem;
+            color: #0d47a1;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* Entradas de datos */
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 2px solid #1976d2;
+            border-radius: 5px;
+            box-sizing: border-box; /* Para que el padding no rompa el ancho */
+            font-size: 1rem;
+        }
+
+        /* Botones Grises */
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #757575; /* Gris solicitado */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            box-shadow: 0 4px #424242; /* Efecto 3D botón */
+            margin-bottom: 15px;
+        }
+
+        button:hover {
+            background-color: #616161;
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px #424242;
+        }
+
+        /* Pantalla estilo "Coke Bottle Green" */
+        .screen {
+            background-color: #bedbb4; /* Tono verde botella pálido/vidrio */
+            color: #2e3b2e; /* Texto oscuro verdoso */
+            font-family: 'Courier New', Courier, monospace; /* Estilo calculadora */
+            padding: 15px;
+            border-radius: 5px;
+            text-align: right;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: 2px inset #a5cfa5;
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1);
+            min-height: 1.5rem;
+        }
+
+        .unit {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="calculator-card">
+        <h1>Pesos de Tela</h1>
+
+        <div class="calc-section">
+            <h2>1. Calcular Gramaje ($g/m^2$)</h2>
+            <label for="sampleWeight">Peso muestra (20x20 cm) en gramos:</label>
+            <input type="number" id="sampleWeight" placeholder="Ej: 12.5" step="0.01">
+            
+            <button onclick="calculateGSM()">CALCULAR GSM</button>
+            
+            <div class="screen" id="resultGSM">
+                0 <span class="unit">g/m²</span>
+            </div>
+        </div>
+
+        <div class="calc-section">
+            <h2>2. Calcular Metro Lineal</h2>
+            <label for="gsmInput">Peso por $m^2$ (GSM):</label>
+            <input type="number" id="gsmInput" placeholder="Ej: 250" step="0.01">
+            
+            <label for="widthInput">Ancho del rollo (cm):</label>
+            <input type="number" id="widthInput" placeholder="Ej: 150" step="0.01">
+            
+            <button onclick="calculateLinear()">CALCULAR LINEAL</button>
+            
+            <div class="screen" id="resultLinear">
+                0 <span class="unit">g/m lineal</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Función para calcular Gramos por Metro Cuadrado (GSM)
+        function calculateGSM() {
+            // Obtener el valor
+            const sample = parseFloat(document.getElementById('sampleWeight').value);
+            
+            // Validar que sea un número
+            if (isNaN(sample)) {
+                alert("Por favor ingresa un peso válido para la muestra.");
+                return;
+            }
+
+            // Cálculo: Muestra de 20x20cm = 400cm2. 
+            // 1m2 = 10,000cm2.
+            // Factor = 10,000 / 400 = 25.
+            const gsm = sample * 25;
+
+            // Mostrar resultado con 2 decimales
+            document.getElementById('resultGSM').innerHTML = gsm.toFixed(2) + ' <span class="unit">g/m²</span>';
+            
+            // Opcional: Copiar este resultado al input de abajo para agilizar
+            document.getElementById('gsmInput').value = gsm.toFixed(2);
+        }
+
+        // Función para calcular Peso por Metro Lineal
+        function calculateLinear() {
+            const gsm = parseFloat(document.getElementById('gsmInput').value);
+            const widthCm = parseFloat(document.getElementById('widthInput').value);
+
+            if (isNaN(gsm) || isNaN(widthCm)) {
+                alert("Por favor ingresa el GSM y el ancho del rollo.");
+                return;
+            }
+
+            // Cálculo: GSM * (Ancho en metros)
+            const widthMeters = widthCm / 100;
+            const linearWeight = gsm * widthMeters;
+
+            document.getElementById('resultLinear').innerHTML = linearWeight.toFixed(2) + ' <span class="unit">g/m</span>';
+        }
+    </script>
+
+</body>
+</html>
